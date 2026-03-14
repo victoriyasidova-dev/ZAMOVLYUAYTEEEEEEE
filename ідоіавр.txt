@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Вишиванка</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    background:#f5f5f5;
+}
+
+/* кнопка */
+#orderBtn{
+    margin-top:120px;
+    padding:25px 60px;
+    font-size:32px;
+    font-weight:bold;
+    color:white;
+    background:red;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+/* текст */
+#message{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* головне зображення */
+#vyshyvanka{
+    margin-top:40px;
+    max-width:400px;
+}
+
+/* маленьке зображення внизу */
+#bottomImg{
+    position:fixed;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    width:120px;
+}
+
+/* котик */
+#cat{
+    position:fixed;
+    width:120px;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<button id="orderBtn">ЗАМОВИТИ</button>
+
+<div id="message"></div>
+
+<img id="vyshyvanka"
+src="https://images.prom.ua/4295739555_w640_h2048_zhinocha_vishivanka_merez__vono_chornij_ornament.jpg?fresh=1&PIMAGE_ID=4295739555">
+
+<img id="bottomImg"
+src="https://static.wikia.nocookie.net/madoka/images/2/27/Homura_Akemi.png">
+
+<img id="cat"
+src="https://png.pngtree.com/png-clipart/20230512/original/pngtree-isolated-cat-on-white-background-png-image_9158356.png">
+
+<script>
+
+/* зміна тексту після кнопки */
+document.getElementById("orderBtn").onclick = function(){
+    document.getElementById("message").innerText =
+    "Очікуйте на вашу вишиванку у продовж невизначеного періоду часу, дякую за покупку";
+};
+
+/* літаючий котик */
+const cat = document.getElementById("cat");
+
+let x = 200;
+let y = 200;
+let dx = 3;
+let dy = 3;
+
+function moveCat(){
+
+    x += dx;
+    y += dy;
+
+    if(x + cat.width > window.innerWidth || x < 0){
+        dx *= -1;
+    }
+
+    if(y + cat.height > window.innerHeight || y < 0){
+        dy *= -1;
+    }
+
+    cat.style.left = x + "px";
+    cat.style.top = y + "px";
+
+    requestAnimationFrame(moveCat);
+}
+
+moveCat();
+
+</script>
+
+</body>
+</html>
